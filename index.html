@@ -8,24 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./about.css?v=20261202-menu">
-<script>
-// Apply the contrast preference before the page is painted.
-const contrastQuery = window.matchMedia('(prefers-contrast: more)');
-let contrastChoice = null;
-try { contrastChoice = localStorage.getItem('portfolio-contrast'); } catch {}
-function applyContrast() {
-  const more = contrastChoice === 'more' || (contrastChoice !== 'standard' && contrastQuery.matches);
-  const root = document.documentElement;
-  root.dataset.contrast = more ? 'more' : 'standard';
-  document.getElementById('contrastToggle')?.setAttribute('aria-pressed', String(more));
-}
-applyContrast();
-</script>
+<link rel="stylesheet" href="./about.css?v=20261202-quick-menu">
 <script>
 // Restore the visitor's palette on first paint and browser history navigation.
 function restorePortfolioTheme() {
   try {
+    localStorage.removeItem('portfolio-contrast');
     const theme = localStorage.getItem('danwin-portfolio-theme');
     if (theme === 'tide' || theme === 'ember') document.documentElement.dataset.theme = theme;
     else delete document.documentElement.dataset.theme;
@@ -56,8 +44,7 @@ window.addEventListener('pageshow', event => { if (event.persisted) restorePortf
   </ul>
 
   <div class="nav-actions">
-  <button id="quickMenuButton" class="contrast-toggle quick-menu-button" type="button" aria-label="Quick menu" aria-haspopup="dialog" aria-controls="portfolioMenu" aria-keyshortcuts="Alt+K" title="Quick menu (Alt+K)" hidden><span aria-hidden="true">⌕</span><span class="quick-menu-label">Quick menu</span></button>
-  <button id="contrastToggle" class="contrast-toggle" type="button" aria-label="High contrast" aria-pressed="false" title="High contrast">Contrast</button>
+  <button id="quickMenuButton" class="quick-menu-button" type="button" aria-label="Quick menu" aria-haspopup="dialog" aria-controls="portfolioMenu" aria-keyshortcuts="Alt+K" title="Quick menu (Alt+K)" hidden><span aria-hidden="true">⌕</span><span class="quick-menu-label">Quick menu</span></button>
   <div class="hire-menu-wrap">
     <button class="nav-hire" id="hireMenuButton" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="hireMenu">
       Hire Me →
@@ -819,15 +806,6 @@ window.addEventListener('scroll', updateActiveSection, {passive: true});
 window.addEventListener('resize', updateActiveSection);
 window.addEventListener('load', updateActiveSection);
 updateActiveSection();
-
-const contrastButton = document.getElementById('contrastToggle');
-applyContrast();
-contrastButton.addEventListener('click', () => {
-  contrastChoice = document.documentElement.dataset.contrast === 'more' ? 'standard' : 'more';
-  try { localStorage.setItem('portfolio-contrast', contrastChoice); } catch {}
-  applyContrast();
-});
-contrastQuery.addEventListener('change', applyContrast);
 
 // The quick menu supplements the regular navigation.
 const portfolioMenu = document.getElementById('portfolioMenu');
