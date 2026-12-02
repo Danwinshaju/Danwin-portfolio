@@ -676,3 +676,73 @@ section,#certifications,#resume,#contact,.info-section{
 }
 
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* Role cards reuse the education card and project tag styles. */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-top: 42px;
+  list-style: none;
+}
+.experience-grid .info-card { margin: 0; }
+.experience-card .experience-date { display: inline-block; margin: 0 0 18px; }
+.role-details { margin-top: 22px; border-top: 1px solid var(--card-border); }
+.role-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding-top: 8px;
+  color: var(--text2);
+  font: 500 13px var(--font-body);
+  list-style: none;
+  cursor: pointer;
+}
+.role-details summary::-webkit-details-marker { display: none; }
+.role-details summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.role-details[open] summary::after { transform: rotate(225deg); }
+.role-details[open] summary, .role-details summary:is(:hover, :focus-visible) { color: var(--lime); }
+.role-details .experience-list { margin: 12px 0 0; }
+.sr-role { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+
+/* Optional, higher-contrast version of the portfolio palette. */
+:root[data-contrast="more"] {
+  --text: #fff;
+  --text2: #d9e2ee;
+  --text3: #b2c5dc;
+  --bg: #030507;
+  --bg2: #080b10;
+  --card-bg: #10151b;
+  --card-border: #68798b;
+  --card-border-hover: var(--lime);
+  --border: #637387;
+  --border2: #8b9aaa;
+}
+.contrast-toggle {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 13px var(--font-body);
+  cursor: pointer;
+}
+.contrast-toggle:hover, .contrast-toggle[aria-pressed="true"] { color: var(--lime); border-color: var(--lime); }
+.nav-links a[aria-current="location"], .mobile-nav a[aria-current="location"] { color: var(--lime); }
+.nav-links a[aria-current="location"]::after { width: 100%; }
+.mobile-nav a[aria-current="location"] { box-shadow: inset 2px 0 var(--lime); }
+@media (min-width: 769px) and (max-width: 1220px) { .nav-links { gap: 1.3vw; } }
+@media (max-width: 850px) {
+  .experience-grid { grid-template-columns: minmax(0, 1fr); margin-top: 34px; }
+}
