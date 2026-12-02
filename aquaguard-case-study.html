@@ -8,7 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./case-study.css?v=20260827-1">
+  <link rel="stylesheet" href="./case-study.css?v=20261202-menu">
+<script>
+// Restore the visitor's palette on first paint and browser history navigation.
+function restorePortfolioTheme() {
+  try {
+    const theme = localStorage.getItem('danwin-portfolio-theme');
+    if (theme === 'tide' || theme === 'ember') document.documentElement.dataset.theme = theme;
+    else delete document.documentElement.dataset.theme;
+  } catch {}
+}
+restorePortfolioTheme();
+window.addEventListener('pageshow', event => { if (event.persisted) restorePortfolioTheme(); });
+</script>
 </head>
 <body>
   <header class="case-nav">
