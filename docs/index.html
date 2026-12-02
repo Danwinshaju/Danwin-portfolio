@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./about.css?v=20261202-3">
+<link rel="stylesheet" href="./about.css?v=20261202-menu">
 <script>
 // Apply the contrast preference before the page is painted.
 const contrastQuery = window.matchMedia('(prefers-contrast: more)');
@@ -21,6 +21,18 @@ function applyContrast() {
   document.getElementById('contrastToggle')?.setAttribute('aria-pressed', String(more));
 }
 applyContrast();
+</script>
+<script>
+// Restore the visitor's palette on first paint and browser history navigation.
+function restorePortfolioTheme() {
+  try {
+    const theme = localStorage.getItem('danwin-portfolio-theme');
+    if (theme === 'tide' || theme === 'ember') document.documentElement.dataset.theme = theme;
+    else delete document.documentElement.dataset.theme;
+  } catch {}
+}
+restorePortfolioTheme();
+window.addEventListener('pageshow', event => { if (event.persisted) restorePortfolioTheme(); });
 </script>
 </head>
 <body>
@@ -44,6 +56,7 @@ applyContrast();
   </ul>
 
   <div class="nav-actions">
+  <button id="quickMenuButton" class="contrast-toggle quick-menu-button" type="button" aria-label="Quick menu" aria-haspopup="dialog" aria-controls="portfolioMenu" aria-keyshortcuts="Alt+K" title="Quick menu (Alt+K)" hidden><span aria-hidden="true">⌕</span><span class="quick-menu-label">Quick menu</span></button>
   <button id="contrastToggle" class="contrast-toggle" type="button" aria-label="High contrast" aria-pressed="false" title="High contrast">Contrast</button>
   <div class="hire-menu-wrap">
     <button class="nav-hire" id="hireMenuButton" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="hireMenu">
@@ -69,6 +82,25 @@ applyContrast();
   <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a>
   <a href="#experience">Experience</a><a href="#certifications">Certificates</a><a href="#contact">Contact</a>
 </div>
+
+<dialog id="portfolioMenu" class="portfolio-menu" aria-labelledby="portfolioMenuTitle">
+  <div class="menu-sheet">
+    <header class="menu-heading">
+      <h2 id="portfolioMenuTitle">Quick menu</h2>
+      <form method="dialog"><button class="menu-close" aria-label="Close quick menu">×</button></form>
+    </header>
+    <fieldset class="palette-picker">
+      <legend>Theme</legend>
+      <label><input type="radio" name="portfolio-theme" value="original" checked><span class="palette-dot original"></span>Original</label>
+      <label><input type="radio" name="portfolio-theme" value="tide"><span class="palette-dot tide"></span>Tide</label>
+      <label><input type="radio" name="portfolio-theme" value="ember"><span class="palette-dot ember"></span>Ember</label>
+    </fieldset>
+    <label class="jump-label" for="sectionSearch">Jump to a section</label>
+    <input type="search" id="sectionSearch" placeholder="Search sections…" autocomplete="off" autofocus>
+    <ul class="jump-results" id="sectionResults"></ul>
+    <p id="noSections" role="status" hidden>No matching sections.</p>
+  </div>
+</dialog>
 
 <!-- HERO -->
 <section id="hero">
@@ -797,6 +829,81 @@ contrastButton.addEventListener('click', () => {
   applyContrast();
 });
 contrastQuery.addEventListener('change', applyContrast);
+
+// The quick menu supplements the regular navigation.
+const portfolioMenu = document.getElementById('portfolioMenu');
+const menuOpener = document.getElementById('quickMenuButton');
+const searchSections = document.getElementById('sectionSearch');
+const resultsList = document.getElementById('sectionResults');
+const emptyResults = document.getElementById('noSections');
+const jumpLabels = { hero: 'Home', about: 'About', skills: 'Skills', projects: 'Projects', education: 'Education', experience: 'Experience', certifications: 'Certificates', resume: 'Résumé', contact: 'Contact' };
+const jumpSections = [...document.querySelectorAll('section[id]')].filter(section => jumpLabels[section.id]);
+for (const section of jumpSections) {
+  const item = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = '#' + section.id;
+  link.textContent = jumpLabels[section.id];
+  item.append(link);
+  resultsList.append(item);
+}
+function filterSections() {
+  const query = searchSections.value.trim().toLowerCase();
+  for (const item of resultsList.children) {
+    const link = item.firstElementChild;
+    item.hidden = !(link.textContent.toLowerCase() + ' ' + link.hash.slice(1)).includes(query);
+  }
+  emptyResults.hidden = Boolean(resultsList.querySelector('li:not([hidden])'));
+}
+function openPortfolioMenu() {
+  if (portfolioMenu.open) return;
+  if (mobileNav.classList.contains('open')) closeMobileNav();
+  if (hireMenu.classList.contains('open')) closeHireMenu();
+  for (const option of themes) option.checked = option.value === (document.documentElement.dataset.theme || 'original');
+  searchSections.value = '';
+  filterSections();
+  portfolioMenu.showModal();
+  searchSections.focus();
+}
+if (typeof portfolioMenu.showModal === 'function') {
+  menuOpener.hidden = false;
+  menuOpener.addEventListener('click', openPortfolioMenu);
+  document.addEventListener('keydown', event => {
+    if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.code === 'KeyK' && !event.repeat && !event.target.closest('input, textarea, select, [contenteditable="true"]')) {
+      event.preventDefault();
+      openPortfolioMenu();
+    }
+  });
+}
+searchSections.addEventListener('input', filterSections);
+searchSections.addEventListener('keydown', event => {
+  const first = resultsList.querySelector('li:not([hidden]) a');
+  if (!first || !['ArrowDown', 'Enter'].includes(event.key)) return;
+  event.preventDefault();
+  if (event.key === 'Enter') first.click();
+  else first.focus();
+});
+resultsList.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  portfolioMenu.close();
+  const heading = document.querySelector(link.hash)?.querySelector('h1, h2');
+  if (heading) { heading.tabIndex = -1; heading.focus({preventScroll: true}); }
+});
+portfolioMenu.addEventListener('click', event => { if (event.target === portfolioMenu) portfolioMenu.close(); });
+const themes = portfolioMenu.querySelectorAll('input[name="portfolio-theme"]');
+for (const option of themes) {
+  option.checked = option.value === (document.documentElement.dataset.theme || 'original');
+  option.addEventListener('change', () => {
+    if (!option.checked) return;
+    if (option.value === 'original') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = option.value;
+    try {
+      if (option.value === 'original') localStorage.removeItem('danwin-portfolio-theme');
+      else localStorage.setItem('danwin-portfolio-theme', option.value);
+    } catch {}
+  });
+}
+
 </script>
 </body>
 </html>
