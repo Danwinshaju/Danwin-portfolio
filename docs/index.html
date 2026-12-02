@@ -886,8 +886,9 @@ resultsList.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   portfolioMenu.close();
-  const heading = document.querySelector(link.hash)?.querySelector('h1, h2');
-  if (heading) { heading.tabIndex = -1; heading.focus({preventScroll: true}); }
+  // Native fragment navigation will focus this section after following the link.
+  const destination = document.getElementById(link.hash.slice(1));
+  if (destination) destination.tabIndex = -1;
 });
 portfolioMenu.addEventListener('click', event => { if (event.target === portfolioMenu) portfolioMenu.close(); });
 const themes = portfolioMenu.querySelectorAll('input[name="portfolio-theme"]');
