@@ -8,74 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./about.css?v=20260924-2">
-<style>
-/* Career timeline */
-.career-timeline {
-  position: relative;
-  display: grid;
-  gap: 1.5rem;
-  margin: 2rem 0 0;
-  padding: 0 0 0 1.65rem;
-  list-style: none;
+<link rel="stylesheet" href="./about.css?v=20261202-3">
+<script>
+// Apply the contrast preference before the page is painted.
+const contrastQuery = window.matchMedia('(prefers-contrast: more)');
+let contrastChoice = null;
+try { contrastChoice = localStorage.getItem('portfolio-contrast'); } catch {}
+function applyContrast() {
+  const more = contrastChoice === 'more' || (contrastChoice !== 'standard' && contrastQuery.matches);
+  const root = document.documentElement;
+  root.dataset.contrast = more ? 'more' : 'standard';
+  document.getElementById('contrastToggle')?.setAttribute('aria-pressed', String(more));
 }
-.career-timeline::before {
-  content: "";
-  position: absolute;
-  inset: 1.9rem auto 1.9rem .35rem;
-  width: 1px;
-  background: linear-gradient(var(--lime, #c4ff4d), #51606a 80%, transparent);
-}
-.career-stop { position: relative; min-width: 0; --role-accent: #8cdded; }
-.career-stop.current { --role-accent: var(--lime, #c4ff4d); }
-.career-stop::before {
-  content: "";
-  position: absolute;
-  top: 1.55rem;
-  left: -1.65rem;
-  width: .75rem;
-  height: .75rem;
-  border: 2px solid var(--role-accent);
-  border-radius: 50%;
-  background: #111619;
-  box-sizing: border-box;
-}
-.career-stop.current::before { background: var(--role-accent); box-shadow: 0 0 0 4px #c4ff4d1a; }
-.career-entry {
-  padding: clamp(1.1rem, 3vw, 2rem);
-  border: 1px solid #343c43;
-  border-radius: 14px;
-  background: linear-gradient(115deg, #151c21, #0e1318 72%);
-}
-.current .career-entry { border-color: #424e33; background: linear-gradient(115deg, #1b221a, #101517 72%); }
-.career-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-bottom: .7rem; }
-.career-company { color: var(--role-accent); font-weight: 600; }
-.career-period { color: #bec7ca; font: .8rem/1.5 'JetBrains Mono', monospace; }
-.career-entry h3 { color: #f0f3ef; font: 600 clamp(1.4rem, 3vw, 2.05rem)/1.18 'Outfit', sans-serif; }
-.career-intro { max-width: 72ch; margin: .65rem 0 1.1rem; color: #c9d1d3; line-height: 1.6; }
-.career-details { border-top: 1px solid #3b4548; }
-.career-details summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .85rem 0 .15rem; min-height: 44px; cursor: pointer; list-style: none;
-  color: var(--role-accent); font-weight: 600;
-}
-.career-details summary::-webkit-details-marker { display: none; }
-.career-details summary::after {
-  content: ""; width: .48rem; height: .48rem; margin-right: .25rem;
-  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
-}
-.career-details[open] summary::after { transform: rotate(225deg); }
-.career-details summary:focus-visible { outline: 2px solid var(--role-accent); outline-offset: 4px; }
-.career-details dl { margin: .7rem 0 0; }
-.career-details dl > div { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; gap: 1rem; padding: .55rem 0; }
-.career-details dt { color: #e5eae8; font-weight: 600; }
-.career-details dd { max-width: 65ch; margin: 0; color: #bdc7c9; line-height: 1.55; }
-@media (max-width: 620px) {
-  .career-timeline { padding-left: 1.25rem; }
-  .career-stop::before { left: -1.25rem; }
-  .career-meta, .career-details dl > div { display: grid; grid-template-columns: 1fr; gap: .2rem; }
-}
-</style>
+applyContrast();
+</script>
 </head>
 <body>
 
@@ -91,13 +37,14 @@
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#certifications">Certificates</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 
   <div class="nav-actions">
+  <button id="contrastToggle" class="contrast-toggle" type="button" aria-label="High contrast" aria-pressed="false" title="High contrast">Contrast</button>
   <div class="hire-menu-wrap">
     <button class="nav-hire" id="hireMenuButton" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="hireMenu">
       Hire Me →
@@ -119,8 +66,8 @@
 </nav>
 
 <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
-  <a href="#education">Education</a><a href="#certifications">Certificates</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a>
+  <a href="#experience">Experience</a><a href="#certifications">Certificates</a><a href="#contact">Contact</a>
 </div>
 
 <!-- HERO -->
@@ -546,39 +493,37 @@
       <div class="section-label">Experience</div>
       <h2 id="experience-title" class="section-heading">Professional <span>Experience</span></h2>
     </div>
-    <ol class="career-timeline" aria-label="Work experience, most recent first">
-      <li class="career-stop current">
-        <article class="career-entry">
-          <div class="career-meta">
-            <span class="career-company">Walkaroo</span>
-            <span class="career-period"><time datetime="2026-11">Nov 2026</time> – Present</span>
-          </div>
-          <h3>Digitalization Officer Trainee</h3>
-          <p class="career-intro">I work with IT and business teams to understand how footwear operations run and help bring the tools those teams use in-house.</p>
-          <details class="career-details" open>
-            <summary>What I work on at Walkaroo</summary>
-            <dl>
-              <div><dt>Mapping workflows</dt><dd>I trace how information moves between teams, from product planning and materials to production and sales.</dd></div>
-              <div><dt>In-house applications</dt><dd>I study how teams use third-party software and help translate their day-to-day tasks into requirements for our own applications.</dd></div>
-            </dl>
+    <ol class="experience-grid" aria-label="Work experience, most recent first">
+      <li>
+        <article class="info-card experience-card" aria-labelledby="walkaroo-role">
+          <div class="experience-date"><time datetime="2026-11">Nov 2026</time> – Present</div>
+          <h3 id="walkaroo-role">Digitalization Officer Trainee</h3>
+          <h4>Walkaroo</h4>
+          <p>I work with IT and business teams to understand footwear operations and help bring the applications they use in-house.</p>
+          <div class="tags"><span>Workflow mapping</span><span>In-house applications</span></div>
+          <details class="role-details">
+            <summary>Role details<span class="sr-role"> at Walkaroo</span></summary>
+            <ul class="experience-list">
+              <li>I trace how information moves between product planning, materials, production, and sales.</li>
+              <li>I study how teams use third-party software and translate their day-to-day tasks into requirements for in-house applications.</li>
+            </ul>
           </details>
         </article>
       </li>
-      <li class="career-stop">
-        <article class="career-entry">
-          <div class="career-meta">
-            <span class="career-company">App Innovation Technologies Private Limited</span>
-            <span class="career-period"><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-09">Sep 2026</time></span>
-          </div>
-          <h3>MERN Stack Developer Trainee</h3>
-          <p class="career-intro">I built responsive React interfaces and connected them to REST APIs backed by MongoDB. This was where I learned to follow a feature from the screen to the database.</p>
-          <details class="career-details">
-            <summary>Explore my development work</summary>
-            <dl>
-              <div><dt>Frontend</dt><dd>I built responsive interfaces with React.js, Redux Toolkit, JavaScript, HTML5 and CSS3.</dd></div>
-              <div><dt>APIs and data</dt><dd>I built REST endpoints with Node.js and Express.js, managed MongoDB reads and writes, and integrated authentication, input validation and protected routes.</dd></div>
-              <div><dt>Testing and collaboration</dt><dd>I tested requests in Postman, debugged issues across the frontend and backend, and used Git and GitHub to collaborate on changes.</dd></div>
-            </dl>
+      <li>
+        <article class="info-card experience-card" aria-labelledby="mern-role">
+          <div class="experience-date"><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-09">Sep 2026</time></div>
+          <h3 id="mern-role">MERN Stack Developer Trainee</h3>
+          <h4>App Innovation Technologies Private Limited</h4>
+          <p>I built responsive React interfaces and connected them to REST APIs backed by MongoDB, following features from the screen to the database.</p>
+          <div class="tags"><span>React.js</span><span>Node.js</span><span>MongoDB</span></div>
+          <details class="role-details">
+            <summary>Role details<span class="sr-role"> at App Innovation Technologies</span></summary>
+            <ul class="experience-list">
+              <li>I built interfaces with React.js, Redux Toolkit, JavaScript, HTML5, and CSS3.</li>
+              <li>I built Express.js endpoints, managed MongoDB reads and writes, and integrated authentication, input validation, and protected routes.</li>
+              <li>I tested requests in Postman, debugged frontend and backend issues, and collaborated through Git and GitHub.</li>
+            </ul>
           </details>
         </article>
       </li>
@@ -825,16 +770,33 @@ function filterProj(cat,btn){
   });
 }
 
-// Active nav highlight
-const secs=document.querySelectorAll('section[id]');
-const navAs=document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{
-  let cur='';
-  secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-100) cur=s.id; });
-  navAs.forEach(a=>{
-    a.style.color=a.getAttribute('href')==='#'+cur?'var(--lime)':'';
+// Keep desktop and mobile navigation in sync with the visible section.
+const sections = [...document.querySelectorAll('section[id]')];
+const sectionLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
+let activeId;
+function updateActiveSection() {
+  const current = sections.filter(section => section.getBoundingClientRect().top <= 100).pop();
+  const id = current?.id;
+  if (id === activeId) return;
+  activeId = id;
+  sectionLinks.forEach(link => {
+    if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
+}
+window.addEventListener('scroll', updateActiveSection, {passive: true});
+window.addEventListener('resize', updateActiveSection);
+window.addEventListener('load', updateActiveSection);
+updateActiveSection();
+
+const contrastButton = document.getElementById('contrastToggle');
+applyContrast();
+contrastButton.addEventListener('click', () => {
+  contrastChoice = document.documentElement.dataset.contrast === 'more' ? 'standard' : 'more';
+  try { localStorage.setItem('portfolio-contrast', contrastChoice); } catch {}
+  applyContrast();
 });
+contrastQuery.addEventListener('change', applyContrast);
 </script>
 </body>
 </html>
