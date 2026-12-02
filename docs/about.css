@@ -742,20 +742,7 @@ section,#certifications,#resume,#contact,.info-section{
 }
 :root[data-theme] { --card-bg: var(--theme-surface); }
 
-/* Optional, higher-contrast version of the portfolio palette. */
-:root[data-contrast="more"] {
-  --text: #fff;
-  --text2: #d9e2ee;
-  --text3: #b2c5dc;
-  --bg: #030507;
-  --bg2: #080b10;
-  --card-bg: #10151b;
-  --card-border: #68798b;
-  --card-border-hover: var(--lime);
-  --border: #637387;
-  --border2: #8b9aaa;
-}
-.contrast-toggle {
+.quick-menu-button {
   min-height: 42px;
   padding: 0 12px;
   border: 1px solid var(--border2);
@@ -765,7 +752,7 @@ section,#certifications,#resume,#contact,.info-section{
   font: 500 13px var(--font-body);
   cursor: pointer;
 }
-.contrast-toggle:hover, .contrast-toggle[aria-pressed="true"] { color: var(--lime); border-color: var(--lime); }
+.quick-menu-button:hover { color: var(--lime); border-color: var(--lime); }
 .nav-links a[aria-current="location"], .mobile-nav a[aria-current="location"] { color: var(--lime); }
 .nav-links a[aria-current="location"]::after { width: 100%; }
 .mobile-nav a[aria-current="location"] { box-shadow: inset 2px 0 var(--lime); }
