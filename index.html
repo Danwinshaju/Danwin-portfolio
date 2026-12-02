@@ -118,10 +118,10 @@ window.addEventListener('pageshow', event => { if (event.persisted) restorePortf
         <div class="stat-num">8+</div>
         <div class="stat-lbl">Projects Built</div>
       </div>
-      <div class="stat-block">
-        <div class="stat-num">6+</div>
-        <div class="stat-lbl">Months Study</div>
-      </div>
+      <a class="stat-block" href="#case-studies" id="caseStudyStat" style="text-decoration:none">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl">Project Case Studies <span aria-hidden="true">→</span></div>
+      </a>
       <div class="stat-block">
         <div class="stat-num">15+</div>
         <div class="stat-lbl">Technologies</div>
@@ -181,9 +181,8 @@ window.addEventListener('pageshow', event => { if (event.persisted) restorePortf
     <div class="about-text-side reveal d2">
       <div class="section-label">About Me</div>
       <h2 class="section-heading">Passionate<br><span>Builder.</span></h2>
-      <p>I'm a <strong>Junior Full-Stack and MERN Stack Developer</strong> with a deep passion for creating modern, responsive, and interactive web applications. I build end-to-end digital solutions with accessible interfaces, secure APIs, and reliable database integration.</p>
-      <p>My background in <strong>Data Science</strong> gives me a unique analytical edge — combining statistical thinking with creative frontend design to build experiences that are smart, efficient, and beautiful.</p>
-      <p>I'm a B.Sc. Data Science graduate actively seeking opportunities as a <strong>Junior Full-Stack Developer</strong> or <strong>MERN Stack Developer</strong> where I can contribute and grow.</p>
+      <p>I studied <strong>Data Science</strong> and learned to build full-stack applications at <strong>App Innovation Technologies</strong>. Working with React, Node.js, and MongoDB taught me to follow a feature from the interface to the database.</p>
+      <p>At <strong>Walkaroo</strong>, I see what happens on the other side of the screen. I work with business teams to understand how they plan production, track materials, and use software throughout the day. I enjoy turning what I learn into in-house tools that fit the way people work.</p>
     </div>
     <div class="about-highlights reveal">
       <div class="hl-card">
@@ -269,13 +268,14 @@ window.addEventListener('pageshow', event => { if (event.persisted) restorePortf
     </div>
     <div class="proj-filters reveal">
       <button class="pf-btn active" onclick="filterProj('all',this)">All Projects</button>
+      <button class="pf-btn" id="case-studies" style="scroll-margin-top:96px" onclick="filterProj('case-study',this)">Case Studies</button>
       <button class="pf-btn" onclick="filterProj('frontend',this)">Frontend</button>
       <button class="pf-btn" onclick="filterProj('fullstack',this)">Full Stack</button>
       <button class="pf-btn" onclick="filterProj('ai',this)">AI &amp; Data</button>
     </div>
     <div class="proj-grid" id="proj-grid">
 
-      <div class="proj-card proj-featured reveal d1" data-cat="ai fullstack">
+      <div class="proj-card proj-featured reveal d1" data-cat="ai fullstack case-study">
         <div class="proj-thumb project-preview">
           <img src="./assets/project-previews/aquaguard-ai.webp" alt="AquaGuard AI private incident monitoring login interface" loading="lazy">
           <div class="proj-overlay">
@@ -298,7 +298,7 @@ window.addEventListener('pageshow', event => { if (event.persisted) restorePortf
       </div>
 
 
-      <div class="proj-card proj-featured reveal d1" data-cat="fullstack">
+      <div class="proj-card proj-featured reveal d1" data-cat="fullstack case-study">
         <div class="proj-thumb project-preview">
           <img src="./assets/project-previews/teamflow-dashboard.svg" alt="TeamFlow collaboration dashboard preview" loading="lazy">
           <div class="proj-overlay">
@@ -449,7 +449,7 @@ window.addEventListener('pageshow', event => { if (event.persisted) restorePortf
         </div>
       </div>
 
-      <div class="proj-card reveal d4" data-cat="ai">
+      <div class="proj-card reveal d4" data-cat="ai case-study">
         <div class="proj-thumb project-preview">
           <img src="./assets/project-previews/astrovision-ai-cover.webp" alt="AstroVision AI analyzing a galaxy, comet, and asteroids" loading="lazy">
           <div class="proj-overlay">
@@ -787,6 +787,13 @@ function filterProj(cat,btn){
     }
   });
 }
+
+const caseStudiesFilter = document.getElementById('case-studies');
+function showCaseStudies() { filterProj('case-study', caseStudiesFilter); }
+document.getElementById('caseStudyStat').addEventListener('click', showCaseStudies);
+function applyProjectLink() { if (location.hash === '#case-studies') showCaseStudies(); }
+window.addEventListener('hashchange', applyProjectLink);
+applyProjectLink();
 
 // Keep desktop and mobile navigation in sync with the visible section.
 const sections = [...document.querySelectorAll('section[id]')];
